@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>IDAR Conference 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: rgba(15, 15, 15, 0.98);
+            --text-primary: #ffffff;
+            --text-secondary: #e0d6ff;
+            --accent-primary: #d946ef;
+            --accent-secondary: #c026d3;
+            --accent-tertiary: #a855f7;
+            --border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(217, 70, 239, 0.25) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.25) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(192, 38, 211, 0.2) 0%, transparent 60%),
+                linear-gradient(135deg, #0a0a0a 0%, #0c0c0c 50%, #0a0a0a 100%);
+            color: var(--text-primary);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .dots-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .dot {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, var(--accent-primary) 30%, var(--accent-tertiary) 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-primary);
+            animation: riseUp linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes riseUp {
+            0% {
+                transform: translateY(100vh) scale(0.3);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            position: relative;
+            z-index: 10;
+            padding: 15px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 24px;
+            border: 1.5px solid var(--border-color);
+            box-shadow: 
+                0 30px 100px rgba(0, 0, 0, 0.9),
+                0 15px 50px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+            animation: cardEntrance 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            width: 100%;
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--accent-primary), 
+                var(--accent-secondary),
+                var(--accent-tertiary),
+                transparent);
+            z-index: 5;
+        }
+
+        .card-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 24px;
+            box-shadow: 
+                inset 0 0 100px rgba(217, 70, 239, 0.12),
+                inset 0 0 60px rgba(168, 85, 247, 0.08);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .celebration-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 100;
+            display: none;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            opacity: 0;
+            border-radius: 3px;
+        }
+
+        .confetti:nth-child(1) { background: linear-gradient(45deg, #d946ef, #f0abfc); }
+        .confetti:nth-child(2) { background: linear-gradient(45deg, #c026d3, #e879f9); }
+        .confetti:nth-child(3) { background: linear-gradient(45deg, #a855f7, #c4b5fd); }
+        .confetti:nth-child(4) { background: linear-gradient(45deg, #db2777, #f9a8d4); }
+
+        .header {
+            padding: 40px 40px 30px;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(180deg, 
+                rgba(217, 70, 239, 0.08) 0%, 
+                transparent 100%);
+        }
+
+        .logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+
+        .logo-outer {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 
+                0 15px 40px rgba(217, 70, 239, 0.5),
+                0 0 60px rgba(217, 70, 239, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            animation: logoPulse 4s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-outer::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(12px);
+            opacity: 0.7;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { 
+                transform: scale(1);
+            }
+            50% { 
+                transform: scale(1.06);
+            }
+        }
+
+        .logo-outer i {
+            font-size: 32px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 0 40px 35px;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .welcome-section::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+        }
+
+        .greeting {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .user-name {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            line-height: 1.1;
+            word-wrap: break-word;
+            padding: 0 5px;
+        }
+
+        .event-name {
+            color: var(--text-secondary);
+            font-size: 16px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .certificate-card {
+            background: linear-gradient(135deg, 
+                rgba(217, 70, 239, 0.12) 0%, 
+                rgba(168, 85, 247, 0.08) 50%);
+            border-radius: 18px;
+            padding: 30px 25px;
+            text-align: center;
+            margin-bottom: 30px;
+            border: 1.5px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .certificate-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            opacity: 0.9;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(217, 70, 239, 0.5);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(217, 70, 239, 0.2);
+        }
+
+        .certificate-icon {
+            font-size: 44px;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .certificate-icon i {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .certificate-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .certificate-subtitle {
+            color: var(--accent-primary);
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .buttons-section {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .btn {
+            padding: 20px 28px;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            color: white;
+            box-shadow: 
+                0 8px 30px rgba(217, 70, 239, 0.5),
+                0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 15px 40px rgba(217, 70, 239, 0.6),
+                0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+            border: 1.5px solid var(--border-color);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .login-section {
+            padding: 0 40px 35px;
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 14px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 20px 20px 20px 56px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            font-size: 16px;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 
+                0 0 0 4px rgba(217, 70, 239, 0.2),
+                0 8px 30px rgba(0, 0, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-primary);
+            font-size: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary));
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 8px 30px rgba(217, 70, 239, 0.5),
+                0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 15px 40px rgba(217, 70, 239, 0.6),
+                0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .error-message {
+            background: linear-gradient(135deg, 
+                rgba(239, 68, 68, 0.15) 0%, 
+                rgba(220, 38, 38, 0.1) 100%);
+            color: #f87171;
+            padding: 18px;
+            border-radius: 14px;
+            margin-top: 24px;
+            text-align: center;
+            display: none;
+            font-weight: 600;
+            border: 1.5px solid rgba(239, 68, 68, 0.3);
+            animation: errorShake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+            font-size: 14px;
+            transition: opacity 0.3s ease;
+        }
+
+        @keyframes errorShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1.5px solid var(--border-color);
+        }
+
+        .footer-note {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.8;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            padding: 0 10px;
+        }
+
+        .developer-credit {
+            background: linear-gradient(135deg, 
+                rgba(217, 70, 239, 0.1) 0%, 
+                rgba(168, 85, 247, 0.08) 100%);
+            padding: 20px;
+            border-radius: 16px;
+            color: var(--text-primary);
+            font-size: 16px;
+            font-weight: 600;
+            border: 1.5px solid var(--border-color);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .dev-name-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .dev-title {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .dev-name {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            font-size: 18px;
+            text-align: center;
+            line-height: 1.3;
+            word-wrap: break-word;
+            padding: 0 5px;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 0;
+                transform: translateY(-150px) rotate(0deg) scale(0.8);
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(-120px) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg) scale(1.2);
+            }
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, 
+                rgba(168, 85, 247, 0.15) 0%, 
+                rgba(139, 92, 246, 0.1) 100%);
+            color: #d8b4fe;
+            padding: 18px;
+            border-radius: 14px;
+            margin-top: 24px;
+            text-align: center;
+            display: none;
+            font-weight: 600;
+            border: 1.5px solid rgba(168, 85, 247, 0.3);
+            animation: fadeIn 0.5s ease;
+            font-size: 14px;
+            transition: opacity 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 580px) {
+            body {
+                padding: 15px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .card {
+                border-radius: 20px;
+            }
+            
+            .header {
+                padding: 35px 25px 25px;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .header p {
+                font-size: 15px;
+            }
+            
+            .logo-outer {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .logo-outer i {
+                font-size: 28px;
+            }
+            
+            .content, .login-section {
+                padding: 0 25px 25px;
+            }
+            
+            .user-name {
+                font-size: 32px;
+                line-height: 1.1;
+            }
+            
+            .greeting {
+                font-size: 16px;
+            }
+            
+            .event-name {
+                font-size: 15px;
+            }
+            
+            .certificate-card {
+                padding: 25px 20px;
+                margin-bottom: 25px;
+            }
+            
+            .certificate-title {
+                font-size: 20px;
+            }
+            
+            .certificate-subtitle {
+                font-size: 15px;
+            }
+            
+            .certificate-icon {
+                font-size: 40px;
+                margin-bottom: 16px;
+            }
+            
+            .btn, .submit-btn {
+                padding: 18px 24px;
+                font-size: 15px;
+                border-radius: 14px;
+            }
+            
+            .form-input {
+                padding: 18px 18px 18px 52px;
+                font-size: 15px;
+            }
+            
+            .form-label {
+                font-size: 15px;
+            }
+            
+            .footer-note {
+                font-size: 14px;
+                margin-bottom: 20px;
+                padding: 0 8px;
+            }
+            
+            .developer-credit {
+                padding: 18px 16px;
+                font-size: 15px;
+                max-width: 400px;
+            }
+            
+            .dev-name {
+                font-size: 16px;
+            }
+            
+            .dev-title {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .header {
+                padding: 30px 20px 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .content, .login-section {
+                padding: 0 20px 20px;
+            }
+            
+            .user-name {
+                font-size: 28px;
+            }
+            
+            .logo-outer {
+                width: 65px;
+                height: 65px;
+            }
+            
+            .logo-outer i {
+                font-size: 26px;
+            }
+            
+            .certificate-title {
+                font-size: 18px;
+            }
+            
+            .certificate-icon {
+                font-size: 36px;
+                margin-bottom: 14px;
+            }
+            
+            .btn, .submit-btn {
+                padding: 16px 20px;
+                font-size: 14px;
+            }
+            
+            .form-label {
+                font-size: 14px;
+            }
+            
+            .footer-note {
+                font-size: 13px;
+                margin-bottom: 18px;
+            }
+            
+            .developer-credit {
+                padding: 16px 14px;
+                font-size: 14px;
+                max-width: 350px;
+            }
+            
+            .dev-name {
+                font-size: 15px;
+            }
+            
+            .dev-title {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .user-name {
+                font-size: 24px;
+            }
+            
+            .header h1 {
+                font-size: 22px;
+            }
+            
+            .footer-note {
+                font-size: 12.5px;
+            }
+            
+            .developer-credit {
+                padding: 14px 12px;
+                font-size: 13.5px;
+                max-width: 320px;
+            }
+            
+            .dev-name {
+                font-size: 14px;
+            }
+            
+            .dev-title {
+                font-size: 11.5px;
+            }
+            
+            .btn, .submit-btn {
+                padding: 14px 18px;
+                font-size: 13.5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dots-background" id="dotsBackground"></div>
+    
+    <div class="celebration-overlay" id="celebrationOverlay">
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            <div class="card-glow"></div>
+            <div id="mainCard"></div>
+        </div>
+    </div>
+
+    <script>
+        const participants = {
+            'mo@gmail.com': {
+                name: 'Mohamed',
+                certificateLink: 'https://drive.google.com/uc?export=download&id=1tSIqg_gi4JsgUB1aU6yZb-B6wiJlHEe0'
+            },
+            'salma@gmail.com': {
+                name: 'Salma',
+                certificateLink: 'https://drive.google.com/uc?export=download&id=17KFSp3HoCxafmWxbcCYYpJq5cjYvteDR'
+            },
+            'ahmed@example.com': {
+                name: 'Ahmed',
+                certificateLink: 'https://drive.google.com/uc?export=download&id=13lJAtijAabp3_vy1GkBaSNh9Kw8XS_zu'
+            },
+            'test@example.com': {
+                name: 'Test User',
+                certificateLink: 'https://drive.google.com/uc?export=download&id=13lJAtijAabp3_vy1GkBaSNh9Kw8XS_zu'
+            },
+            'ezzat@example.com': {
+                name: 'Engineer Mohamed Ahmed Ezzat',
+                certificateLink: 'https://drive.google.com/uc?export=download&id=13lJAtijAabp3_vy1GkBaSNh9Kw8XS_zu'
+            }
+        };
+
+        class AudioSystem {
+            constructor() {
+                this.audioContext = null;
+            }
+            
+            getAudioContext() {
+                if (!this.audioContext) {
+                    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (this.audioContext.state === 'suspended') {
+                    this.audioContext.resume();
+                }
+                return this.audioContext;
+            }
+            
+            playSuccessSound() {
+                try {
+                    const audioContext = this.getAudioContext();
+                    
+                    const notes = [
+                        { freq: 659.25, time: 0 },
+                        { freq: 830.61, time: 0.1 },
+                        { freq: 987.77, time: 0.2 },
+                        { freq: 1318.51, time: 0.3 }
+                    ];
+                    
+                    notes.forEach(note => {
+                        setTimeout(() => {
+                            try {
+                                const oscillator = audioContext.createOscillator();
+                                const gainNode = audioContext.createGain();
+                                
+                                oscillator.connect(gainNode);
+                                gainNode.connect(audioContext.destination);
+                                
+                                oscillator.frequency.value = note.freq;
+                                oscillator.type = 'sine';
+                                
+                                gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+                                gainNode.gain.linearRampToValueAtTime(0.15, audioContext.currentTime + 0.05);
+                                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.5);
+                                
+                                oscillator.start(audioContext.currentTime);
+                                oscillator.stop(audioContext.currentTime + 0.5);
+                                
+                                setTimeout(() => {
+                                    try {
+                                        oscillator.disconnect();
+                                        gainNode.disconnect();
+                                    } catch (e) {}
+                                }, 500);
+                            } catch (e) {}
+                        }, note.time * 1000);
+                    });
+                    
+                } catch (e) {}
+            }
+            
+            playErrorSound() {
+                try {
+                    const audioContext = this.getAudioContext();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 220;
+                    oscillator.type = 'sawtooth';
+                    
+                    gainNode.gain.setValueAtTime(0.15, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.3);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.3);
+                    
+                    setTimeout(() => {
+                        try {
+                            oscillator.disconnect();
+                            gainNode.disconnect();
+                        } catch (e) {}
+                    }, 300);
+                    
+                } catch (e) {}
+            }
+            
+            playWelcomeSound() {
+                try {
+                    const audioContext = this.getAudioContext();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.setValueAtTime(440, audioContext.currentTime);
+                    oscillator.frequency.exponentialRampToValueAtTime(659.25, audioContext.currentTime + 0.3);
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+                    gainNode.gain.linearRampToValueAtTime(0.08, audioContext.currentTime + 0.1);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.5);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.5);
+                    
+                    setTimeout(() => {
+                        try {
+                            oscillator.disconnect();
+                            gainNode.disconnect();
+                        } catch (e) {}
+                    }, 500);
+                    
+                } catch (e) {}
+            }
+            
+            playDownloadSound() {
+                this.playSuccessSound();
+            }
+        }
+
+        const audioSystem = new AudioSystem();
+        
+        let currentUser = null;
+        let celebrationActive = false;
+        let errorTimeout = null;
+        let successTimeout = null;
+
+        function createDotsEffect() {
+            const dotsContainer = document.getElementById('dotsBackground');
+            const screenWidth = window.innerWidth;
+            const dotCount = Math.min(40, Math.floor(screenWidth / 15));
+            
+            dotsContainer.innerHTML = '';
+            
+            for (let i = 0; i < dotCount; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                
+                const left = Math.random() * 100;
+                const size = Math.random() * 2 + 2;
+                const delay = Math.random() * 10;
+                const duration = Math.random() * 4 + 3;
+                
+                dot.style.left = `${left}%`;
+                dot.style.width = `${size}px`;
+                dot.style.height = `${size}px`;
+                dot.style.animationDelay = `${delay}s`;
+                dot.style.animationDuration = `${duration}s`;
+                
+                if (i % 3 === 0) {
+                    dot.style.background = 'radial-gradient(circle, var(--accent-secondary) 30%, var(--accent-primary) 100%)';
+                } else if (i % 3 === 1) {
+                    dot.style.background = 'radial-gradient(circle, var(--accent-tertiary) 30%, var(--accent-secondary) 100%)';
+                }
+                
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createDotsEffect();
+            
+            window.addEventListener('resize', function() {
+                createDotsEffect();
+            });
+            
+            const savedUser = localStorage.getItem('idarUser');
+            if (savedUser) {
+                const normalizedSavedEmail = savedUser.toLowerCase();
+                let foundEmail = null;
+                
+                for (const key in participants) {
+                    if (key.toLowerCase() === normalizedSavedEmail) {
+                        foundEmail = key;
+                        break;
+                    }
+                }
+                
+                if (foundEmail) {
+                    currentUser = foundEmail; 
+                    setTimeout(() => showCertificate(), 300);
+                } else {
+                    localStorage.removeItem('idarUser');
+                    showLogin();
+                }
+            } else {
+                showLogin();
+            }
+
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+        });
+
+        function showLogin() {
+            if (errorTimeout) {
+                clearTimeout(errorTimeout);
+                errorTimeout = null;
+            }
+            if (successTimeout) {
+                clearTimeout(successTimeout);
+                successTimeout = null;
+            }
+            
+            const card = document.getElementById('mainCard');
+            card.innerHTML = `
+                <div class="header">
+                    <div class="logo-container">
+                        <div class="logo-outer">
+                            <i class="fas fa-award"></i>
+                        </div>
+                    </div>
+                    <h1>IDAR 2026 CONFERENCE</h1>
+                    <p>Digital Certificate Portal</p>
+                </div>
+                
+                <div class="login-section">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-envelope"></i> ENTER YOUR EMAIL
+                            </label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user input-icon"></i>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    class="form-input" 
+                                    placeholder="registered@email.com"
+                                    required
+                                    autofocus
+                                    autocapitalize="none"
+                                    autocorrect="off"
+                                    spellcheck="false"
+                                    inputmode="email"
+                                >
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-unlock-alt"></i> ACCESS CERTIFICATE
+                        </button>
+                        
+                        <div class="error-message" id="errorMessage">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Email not registered. Please verify and try again.
+                        </div>
+                        
+                        <div class="success-message" id="successMessage">
+                            <i class="fas fa-check-circle"></i>
+                            Success! Redirecting to your certificate...
+                        </div>
+                    </form>
+                    
+                    <div class="footer">
+                        <div class="footer-note">
+                            <p>Enter the email used for conference registration</p>
+                        </div>
+                        <div class="developer-credit">
+                            <div class="dev-name-wrapper">
+                                <span class="dev-title">Developer:</span>
+                                <span class="dev-name">Eng/ Mohamed Ahmed Ezzat</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            setTimeout(() => {
+                const form = document.getElementById('loginForm');
+                const errorMessage = document.getElementById('errorMessage');
+                const successMessage = document.getElementById('successMessage');
+                
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = document.getElementById('email').value.trim();
+                    
+                    if (errorTimeout) {
+                        clearTimeout(errorTimeout);
+                        errorTimeout = null;
+                    }
+                    if (successTimeout) {
+                        clearTimeout(successTimeout);
+                        successTimeout = null;
+                    }
+                    
+                    errorMessage.style.display = 'none';
+                    successMessage.style.display = 'none';
+                    
+                    const normalizedEmail = email.toLowerCase();
+                    let foundEmail = null;
+                    
+                    for (const key in participants) {
+                        if (key.toLowerCase() === normalizedEmail) {
+                            foundEmail = key;
+                            break;
+                        }
+                    }
+                    
+                    if (foundEmail) {
+                        audioSystem.playSuccessSound();
+                        successMessage.style.display = 'block';
+                        currentUser = foundEmail;
+                        localStorage.setItem('idarUser', foundEmail);
+                        
+                        triggerCelebration();
+                        
+                        successTimeout = setTimeout(() => {
+                            showCertificate();
+                        }, 1800);
+                    } else {
+                        audioSystem.playErrorSound();
+                        errorMessage.style.display = 'block';
+                        errorTimeout = setTimeout(() => {
+                            errorMessage.style.opacity = '0';
+                            setTimeout(() => {
+                                errorMessage.style.display = 'none';
+                                errorMessage.style.opacity = '1';
+                            }, 300);
+                        }, 3000);
+                    }
+                });
+
+                const emailInput = document.getElementById('email');
+                emailInput.focus();
+                emailInput.addEventListener('input', function() {
+                    if (errorTimeout) {
+                        clearTimeout(errorTimeout);
+                        errorTimeout = null;
+                    }
+                    errorMessage.style.display = 'none';
+                    errorMessage.style.opacity = '1';
+                    
+                    if (successTimeout) {
+                        clearTimeout(successTimeout);
+                        successTimeout = null;
+                    }
+                    successMessage.style.display = 'none';
+                });
+            }, 200);
+        }
+
+        function showCertificate() {
+            if (errorTimeout) {
+                clearTimeout(errorTimeout);
+                errorTimeout = null;
+            }
+            if (successTimeout) {
+                clearTimeout(successTimeout);
+                successTimeout = null;
+            }
+            
+            const userData = participants[currentUser];
+            
+            const card = document.getElementById('mainCard');
+            card.innerHTML = `
+                <div class="header">
+                    <div class="logo-container">
+                        <div class="logo-outer">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                    </div>
+                    <h1>CERTIFICATE READY</h1>
+                    <p>Your achievement awaits</p>
+                </div>
+                
+                <div class="content">
+                    <div class="welcome-section">
+                        <div class="greeting">WELCOME,</div>
+                        <div class="user-name">${userData.name.toUpperCase()}</div>
+                        <div class="event-name">IDAR Conference 2026</div>
+                    </div>
+                    
+                    <div class="certificate-card">
+                        <div class="certificate-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="certificate-title">CERTIFICATE OF ATTENDANCE</div>
+                        <div class="certificate-subtitle">Digital • Verifiable • Shareable</div>
+                    </div>
+                    
+                    <div class="buttons-section">
+                        <a href="${userData.certificateLink}" 
+                           target="_blank"
+                           class="btn btn-primary"
+                           onclick="trackCertificateOpen()">
+                           <i class="fas fa-download"></i>
+DOWNLOAD CERTIFICATE
+                        </a>
+                        
+                        <button class="btn btn-secondary" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            SIGN OUT
+                        </button>
+                    </div>
+                    
+                    <div class="footer">
+                        <div class="footer-note">
+                            <p>Download your certificate</p>
+                        </div>
+                        <div class="developer-credit">
+                            <div class="dev-name-wrapper">
+                                <span class="dev-title">Developer:</span>
+                                <span class="dev-name">Eng/ Mohamed Ahmed Ezzat</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            card.style.animation = 'none';
+            setTimeout(() => {
+                card.style.animation = 'cardEntrance 0.8s cubic-bezier(0.23, 1, 0.32, 1)';
+            }, 10);
+            
+            setTimeout(() => {
+                audioSystem.playWelcomeSound();
+            }, 500);
+        }
+
+        function triggerCelebration() {
+            if (celebrationActive) return;
+            
+            celebrationActive = true;
+            const overlay = document.getElementById('celebrationOverlay');
+            const confetti = overlay.querySelectorAll('.confetti');
+            
+            overlay.style.display = 'block';
+            
+            confetti.forEach((c, i) => {
+                const randomX = Math.random() * 100;
+                const randomDelay = Math.random() * 0.5;
+                const randomDuration = 1.5 + Math.random() * 1;
+                
+                c.style.left = `${randomX}%`;
+                c.style.animation = `confettiFall ${randomDuration}s ease-in ${randomDelay}s forwards`;
+                c.style.opacity = '0';
+                
+                setTimeout(() => {
+                    c.style.opacity = '1';
+                }, randomDelay * 1000);
+            });
+            
+            setTimeout(() => {
+                confetti.forEach(c => {
+                    c.style.animation = '';
+                    c.style.opacity = '0';
+                });
+                overlay.style.display = 'none';
+                celebrationActive = false;
+            }, 2000);
+        }
+
+        function trackCertificateOpen() {
+            console.log(`Certificate accessed by: ${currentUser} at ${new Date().toISOString()}`);
+            audioSystem.playDownloadSound();
+            return true;
+        }
+
+        function logout() {
+            if (errorTimeout) {
+                clearTimeout(errorTimeout);
+                errorTimeout = null;
+            }
+            if (successTimeout) {
+                clearTimeout(successTimeout);
+                successTimeout = null;
+            }
+            
+            currentUser = null;
+            localStorage.removeItem('idarUser');
+            setTimeout(() => {
+                showLogin();
+            }, 500);
+        }
+    </script>
+</body>
+</html>
